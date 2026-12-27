@@ -18,6 +18,22 @@ free plan needs a public repo.
 - **The owner and counsel approve every policy before it's merged.**
   Merging to `main` publishes it.
 
+## How it works
+
+```mermaid
+flowchart LR
+    src[Policy text in<br/>the app's repo] -->|copied by hand,<br/>same day| html[HTML page here]
+    html --> ok{Owner and counsel<br/>approve} -->|merge to main| pages[GitHub Pages]
+    pages --> store[Store listings]
+    pages --> app[Links in the apps]
+```
+
+There is nothing to install or build.
+
+- **Preview:** run `python3 -m http.server` in this folder and open `http://localhost:8000`.
+- **Publish:** merge to `main`, then open the live page after a few minutes and check the text.
+- **Undo:** revert the commit on `main`. Pages publishes the earlier text again.
+
 ## Adding an app
 
 1. Make a folder named for the app: `<app-slug>/privacy-policy.html` and
